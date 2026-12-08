@@ -42,3 +42,33 @@ test('los colores de texto secundarios clave alcanzan contraste 4.5:1 sobre supe
   }
  }
 });
+test('piso de legibilidad: ningún texto bajo 12px y ningún tamaño se reduce por debajo en móvil',()=>{
+ const css=source('styles.css');
+ const sizes=[...css.matchAll(/font-size:\s*([0-9.]+)px/g)].map(m=>Number(m[1]));
+ assert.ok(sizes.length>0);
+ const tiny=sizes.filter(n=>n<12);
+ assert.deepEqual(tiny,[],'font-size bajo 12px: '+tiny.join(', '));
+});
+test('los campos de texto usan 16px para evitar zoom en iOS',()=>{
+ const css=source('styles.css');
+ for(const selector of ['.setting-group select,.setting-group input','.library-toolbar input,.library-toolbar select','.agent-options-body select']){
+  const rules=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m=>m[1].trim().endsWith(selector)&&/font-size/.test(m[2]));
+  assert.ok(rules.length>0,selector);
+  for(const r of rules){
+   const n=Number(r[2].match(/font-size:\s*([0-9.]+)px/)[1]);
+   assert.ok(n>=16,selector+' usa '+n+'px');
+  }
+ }
+});
+test('bordes de controles, interruptor y anillo de foco alcanzan 3:1 (WCAG 1.4.11)',()=>{
+ const css=source('styles.css');
+ for(const old of ['#dfe8e1','#dce7de','#dce7e0','#d7e1db','#9bd2c1','#78a98c','#6dbb98','#8aaf71','#657551']){
+  assert.ok(!css.includes(old),'color retirado sigue presente: '+old);
+ }
+ assert.match(css,/\.toggle span\{position:absolute;inset:0;background:#75877f/);
+ assert.match(css,/\.hero :focus-visible\{outline-color:#e6f4ca\}/);
+ for(const bg of ['#ffffff','#f9fbf8','#fbfcf8']) assert.ok(ratio('#75877f',bg)>=3,'borde de control sobre '+bg);
+ for(const bg of ['#ffffff','#f7f8f4','#eaf0df','#dcefe1']) assert.ok(ratio('#2e7560',bg)>=3,'foco sobre '+bg);
+ assert.ok(ratio('#e6f4ca','#1f4e3b')>=3,'foco sobre el hero');
+ assert.ok(ratio('#586845','#f0f3e8')>=4.5,'estado del recordatorio');
+});

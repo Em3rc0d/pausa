@@ -10,7 +10,7 @@ test('composición cancelable, errores explícitos y respeto al ahorro de datos'
  const ui=read('agent-ui.js');assert.match(ui,/conn.saveData/);assert.match(ui,/cancelGeneration/);assert.match(ui,/No he podido componer/);assert.match(ui,/snapshot!==JSON.stringify\(draft\)/);
 });
 test('versión y worker generativo coinciden con los recursos de la PWA',()=>{
- assert.match(read('agent-ui.js'),/agent-worker\.js\?v=1\.12\.0/);assert.match(read('index.html'),/Privado · v1\.12\.0/);assert.match(read('sw.js'),/agent-planner.js/);
+ assert.match(read('agent-ui.js'),/agent-worker\.js\?v=1\.12\.1/);assert.match(read('index.html'),/Privado · v1\.12\.1/);assert.match(read('sw.js'),/agent-planner.js/);
 });
 
 test('la guía identifica la escala como cansancio/rigidez y no ofrece un bloqueo numérico por dolor',()=>{

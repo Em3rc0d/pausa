@@ -15,8 +15,8 @@ for(const mk of ['mk0','mk1','mk2'])for(const phase of phases){
 }
 // The import manifest is immutable evidence for v1.11, not a lock on future releases.
 assert.equal(manifest.version,'1.11.0');
-assert.equal(JSON.parse(read('app/package.json')).version,'1.12.0');
-assert.equal(JSON.parse(read('package.json')).version,'1.12.0');
+assert.equal(JSON.parse(read('app/package.json')).version,'1.12.1');
+assert.equal(JSON.parse(read('package.json')).version,'1.12.1');
 const mk2Changed=new Set([
  'app/README.md','app/_headers','app/agent-ui.js','app/agent-worker.js','app/app.js','app/core.js',
  'app/data.js','app/index.html','app/package.json','app/styles.css','app/sw.js',

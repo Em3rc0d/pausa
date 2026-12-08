@@ -18,7 +18,7 @@
   if(request)cancelGeneration();
   const safety=state.safety;
   const preview=LIBRARY.find(x=>x.id==='shoulder-backward-bilateral')||LIBRARY[0];
-  return `<section class="page-head guide-heading"><div class="eyebrow">UNA PAUSA A TU MEDIDA · V1.12.0</div><h1>Un momento.<br><em>¿Cómo te sientes?</em></h1><p class="subheading">Una rutina breve de movilidad para hacer una pausa después de estar sentado.</p></section>
+  return `<section class="page-head guide-heading"><div class="eyebrow">UNA PAUSA A TU MEDIDA · V1.12.1</div><h1>Un momento.<br><em>¿Cómo te sientes?</em></h1><p class="subheading">Una rutina breve de movilidad para hacer una pausa después de estar sentado.</p></section>
   <aside class="guide-general-notice" aria-label="Aviso antes de crear la rutina"><strong>Una propuesta general. Tú eliges cómo moverte.</strong><p>Esta guía no diagnostica ni trata el dolor. Si tienes un problema frecuente, persistente o que empeora, consulta a un profesional de salud. Decide qué movimientos realizar y detente si alguno aumenta tus molestias. Las ilustraciones están pendientes de revisión clínica.</p></aside>
   ${statusBanner()}
   <div class="agent-layout"><section class="panel agent-panel"><div class="guide-progress" aria-label="Describe cómo te sientes para elegir movimientos"><span class="active"><b>01</b> Cuéntanos</span><span><b>02</b> Elige tu pausa</span><span><b>03</b> Muévete</span></div>
@@ -63,7 +63,7 @@
  }
  function workerCompose(data,requireChange){return new Promise((resolve,reject)=>{
   if(typeof Worker!=='function'){reject(Error('unavailable'));return;}
-  if(!worker){worker=new Worker('./agent-worker.js?v=1.12.0',{type:'module'});
+  if(!worker){worker=new Worker('./agent-worker.js?v=1.12.1',{type:'module'});
    worker.onmessage=event=>{const d=event.data||{};if(!request||d.id!==request.id)return;clearTimeout(request.timeout);const r=request;request=null;if(d.type==='result')r.resolve({output:d.output,count:d.count});else{worker?.terminate();worker=null;r.reject(Error('unavailable'));}};
    worker.onerror=()=>{if(request){clearTimeout(request.timeout);request.reject(Error('unavailable'));request=null;}worker?.terminate();worker=null;};
   }

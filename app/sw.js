@@ -1,5 +1,5 @@
-/* Pausa v1.12.0 — version-safe shell, cached media library. */
-const CACHE = 'pausa-shell-v1.12.0';
+/* Pausa v1.12.1 — version-safe shell, cached media library. */
+const CACHE = 'pausa-shell-v1.12.1';
 const MEDIA_CACHE = 'pausa-library-v1.2';
 const SHELL = ['./','./index.html','./styles.css',
   './fullbody.js','./app.js','./core.js','./data.js','./agent-core.js','./agent-planner.js','./agent-ui.js',

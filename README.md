@@ -1,6 +1,7 @@
 # Pausa ✳
 
 > **Estado del proyecto — 22-10-2026 (MK2 entregado; MK3 preparado, aún HOLD):** entrega técnica **v1.12.0 cerrada y congelada** como demostración web/PWA gratuita, publicada en Cloudflare Pages. Suite de código integrado **69/69 PASS**; smoke real de Chromium **18/18 rutas responsive** y flujo completo de «Pausa sentado» PASS. **NO-GO para beta formal, certificación de accesibilidad/clínica ni ventas**: G04–G06 conservan validaciones parciales y G07–G09 no están cerrados. Este estado no autoriza promesas clínicas. Véase [acta de cierre](PROJECT-CLOSURE-2026-10-22.md) y [evidencia del navegador](mk2/test/BROWSER-SMOKE-2026-10-22.md). Las notas históricas siguientes pueden referirse al estado de versiones anteriores.
+> **Parche v1.12.1 — 07-12-2026:** corrección acotada de legibilidad (piso de 12 px, campos de 16 px) y contraste de controles (≥ 3:1), sin cambios de comportamiento. Evidencia y límites: [mk3/test/LEGIBILIDAD-PISO-2026-12-06.md](mk3/test/LEGIBILIDAD-PISO-2026-12-06.md). La línea base de MK3 pasa a v1.12.1 cuando se despliegue y se repita la verificación de despliegue.
 
 
 Pausas de movilidad para quienes pasan horas frente a una pantalla. Puedes moverte sentado, permitir movimientos de pie o habilitar una superficie de suelo, según tu espacio y tus preferencias.

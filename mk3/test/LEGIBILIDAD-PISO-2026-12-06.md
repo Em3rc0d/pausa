@@ -1,6 +1,6 @@
 # MK3-P1 · Corrección acotada de legibilidad y contraste de controles — 06-12-2026
 
-**Estado:** PROPUESTA en pull request. **NO** cierra G06 ni declara conformidad WCAG.
+**Estado:** aprobada para v1.12.1 (PR #14). **NO** cierra G06 ni declara conformidad WCAG.
 **Tipo de cambio:** defecto de accesibilidad tratado como cambio acotado (regla 3 de [MK3](../README.md)): solo `app/styles.css` + prueba nativa en `app/tests/a11y-contract.test.js`. Sin cambios de comportamiento, datos, medios, selección ni textos.
 **Estándar de referencia:** `framework/UI_UX_STANDARD.md` de Build Room (TYP-02, TYP-03, TYP-04, A11Y-05, A11Y-06, CLR-01).
 
@@ -41,6 +41,6 @@
 - El piso de 12 px cambia la densidad visual (más líneas, tarjetas algo más altas). Se revisaron capturas de Inicio y Mi guía a 375 px y del hero a 320, 375 y 851 px; las demás vistas se verificaron solo con métricas.
 - `styles.css` conserva su estructura por capas de versiones anteriores. Consolidarla en un único archivo de tokens (UI_UX_STANDARD SYS-03) queda fuera de este cambio acotado.
 
-## Decisión pendiente del responsable antes de desplegar
-1. **Versión y caché.** Este cambio no modifica `1.12.0`. El service worker cachea `styles.css?v=1.12.0` en `pausa-shell-v1.12.0`, así que una instalación existente seguiría usando el CSS anterior hasta que cambie esa clave. Antes del despliegue hay que decidir: subir a `1.12.1` (paquetes, `sw.js`, `index.html`, `scripts/check-repository.mjs`) o mantener `1.12.0` y forzar la actualización de otra forma.
-2. **Línea base de MK3.** MK3 congela v1.12.0 / `e4568010` como producto de referencia. Si se despliega esta corrección, hay que registrar la nueva línea base y repetir la verificación de despliegue antes de abrir P2.
+## Decisiones tomadas (07-12-2026)
+1. **Versión y caché:** el responsable aprobó subir a **v1.12.1**. Cambian `package.json` (raíz y `app/`), `app/sw.js` (caché `pausa-shell-v1.12.1`), las referencias `?v=` de `app/index.html`, `app/agent-ui.js` y `app/agent-worker.js`, el texto visible de versión, `app/tests/update.test.js` y la versión esperada en `scripts/check-repository.mjs`. Así las instalaciones existentes reciben el CSS nuevo al actualizarse el service worker.
+2. **Línea base de MK3:** sigue pendiente. MK3 congeló v1.12.0 / `e4568010`. Tras desplegar v1.12.1 hay que registrar el nuevo despliegue y repetir la verificación de despliegue antes de abrir P2. Fusionar este cambio no equivale a desplegarlo ni a verificarlo.
